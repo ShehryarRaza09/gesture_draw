@@ -1,7 +1,7 @@
-﻿# Python
+# Python
 __pycache__/
 *.py[cod]
-*$py.class
+*.class
 *.so
 .Python
 build/
@@ -28,12 +28,5 @@ Thumbs.db
 desktop.ini
 
 # Project-specific
-
-
-# Logs
+saved/
 *.log
-
-# Test / scratch files
-check_hands.py
-*.txt
-!requirements.txt
