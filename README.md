@@ -93,6 +93,7 @@ python main.py
 | Z | Undo |
 | Y | Redo |
 | S | Save PNG to saved/ |
+| F | Toggle fullscreen (the window can also be resized or maximized) |
 
 ## Tuning
 

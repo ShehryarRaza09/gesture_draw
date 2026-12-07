@@ -49,6 +49,7 @@ KEY_CLEAR = ord('c')
 KEY_UNDO = ord('z')
 KEY_REDO = ord('y')
 KEY_SAVE = ord('s')
+KEY_FULLSCREEN = ord('f')
 
 # Toolbar (top horizontal)
 TOOLBAR_TOP_MARGIN = 8
