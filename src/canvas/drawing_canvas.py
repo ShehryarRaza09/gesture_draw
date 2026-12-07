@@ -72,7 +72,13 @@ class DrawingCanvas:
     # Fill
     # ------------------------------------------------------------------
     def fill_at(self, point):
-        flood_fill(self.layer, point, self.color)
+        p = (int(point[0]), int(point[1]))
+        if flood_fill(self.layer, p, self.color):
+            # Record the fill so undo/redo can replay it
+            stroke = Stroke(self.color, self.thickness, "fill")
+            stroke.points = [p]
+            self.strokes.append(stroke)
+            self.redo_stack.clear()
 
     # ------------------------------------------------------------------
     # Undo / redo
@@ -80,6 +86,13 @@ class DrawingCanvas:
     def _redraw_all(self):
         self.layer[:] = 0
         for stroke in self.strokes:
+            if stroke.tool == "shape":
+                shape_name, params, draw_fn = stroke.shape
+                draw_fn(self.layer, shape_name, params, stroke.color, stroke.thickness)
+                continue
+            if stroke.tool == "fill":
+                flood_fill(self.layer, stroke.points[0], stroke.color)
+                continue
             pts = stroke.points
             for i in range(1, len(pts)):
                 if stroke.tool == "eraser":
@@ -134,8 +147,8 @@ class DrawingCanvas:
         # Push a synthetic stroke record so undo still works
         synthetic = Stroke(last.color, last.thickness, "shape")
         synthetic.points = []  # has no raw points; it's a shape
-        # store shape info on the stroke object
-        synthetic.shape = (shape_name, params)  # type: ignore
+        # store shape info (and how to draw it) so undo/redo can replay it
+        synthetic.shape = (shape_name, params, draw_fn)  # type: ignore
         self.strokes.append(synthetic)
 
     # ------------------------------------------------------------------

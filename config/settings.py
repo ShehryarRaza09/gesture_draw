@@ -14,8 +14,10 @@ BRUSH_SIZES = [3, 6, 12, 20, 30]
 BRUSH_LABELS = ["S", "M", "L", "XL", "XXL"]
 
 # Color palette (BGR)
+# Note: pure (0, 0, 0) is the canvas's transparent background, so "black"
+# is drawn as (1, 1, 1) to stay visible.
 PALETTE = [
-    (0, 0, 0),
+    (1, 1, 1),
     (255, 255, 255),
     (128, 128, 128),
     (0, 0, 255),

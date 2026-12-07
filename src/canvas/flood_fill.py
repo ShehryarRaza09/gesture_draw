@@ -15,8 +15,9 @@ def flood_fill(layer, seed, color, tolerance=30):
 
     # Build a mask: only fill contiguous non-stroke area
     gray = cv2.cvtColor(layer, cv2.COLOR_BGR2GRAY)
-    # Threshold: anything brighter than small value = stroke
-    stroke_mask = (gray > 20).astype(np.uint8) * 255
+    # Any non-zero pixel is ink (pure black is the transparent background),
+    # so dark strokes still act as fill boundaries.
+    stroke_mask = (gray > 0).astype(np.uint8) * 255
 
     # Flood-fill on a copy of stroke_mask to find the enclosed region
     mask = np.zeros((h + 2, w + 2), np.uint8)
