@@ -171,7 +171,12 @@ def main():
     fps = 0.0
 
     win = "GestureDraw"
-    cv2.namedWindow(win, cv2.WINDOW_AUTOSIZE)
+    # Resizable window that keeps the camera's aspect ratio. Opens at least
+    # 1280 px wide; drag the edges, maximize, or press F for fullscreen.
+    cv2.namedWindow(win, cv2.WINDOW_NORMAL | cv2.WINDOW_KEEPRATIO)
+    start_scale = max(1.0, 1280 / REAL_W)
+    cv2.resizeWindow(win, int(REAL_W * start_scale), int(REAL_H * start_scale))
+    fullscreen = False
 
     while True:
         ok, frame = cap.read()
@@ -398,6 +403,15 @@ def main():
         elif key == settings.KEY_SAVE:
             path = canvas.save_png()
             overlay.toast(f"Saved {path}", (150, 255, 150))
+        elif key == settings.KEY_FULLSCREEN:
+            fullscreen = not fullscreen
+            cv2.setWindowProperty(
+                win, cv2.WND_PROP_FULLSCREEN,
+                cv2.WINDOW_FULLSCREEN if fullscreen else cv2.WINDOW_NORMAL)
+
+        # Closing the window with the X button also quits
+        if cv2.getWindowProperty(win, cv2.WND_PROP_VISIBLE) < 1:
+            break
 
     cap.release()
     cv2.destroyAllWindows()
