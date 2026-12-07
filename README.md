@@ -28,6 +28,7 @@ Draw on your webcam feed using hand gestures, move and scale what you draw, and 
 
 ## Project structure
 
+```
 gesture_draw/
     main.py
     requirements.txt
@@ -53,6 +54,7 @@ gesture_draw/
         icons/
         demo/
     tests/
+```
 
 ## Requirements
 
@@ -61,6 +63,7 @@ gesture_draw/
 
 ## Setup
 
+```bash
 git clone https://github.com/ShehryarRaza09/gesture_draw.git
 cd gesture_draw
 
@@ -73,10 +76,13 @@ venv\Scripts\activate
 source venv/bin/activate
 
 pip install -r requirements.txt
+```
 
 ## Run
 
+```bash
 python main.py
+```
 
 ## Controls
 
